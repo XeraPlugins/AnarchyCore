@@ -113,9 +113,7 @@ Built with JDK 21 and Kotlin 1.9.24.
 
 ## Contributing
 
-Issue requests and pull requests will be closed instantly.
-
-Security vulnerabilities: contact@your-server.com
+Security vulnerabilities: contact@8b8t.me
 
 ## Build
 
