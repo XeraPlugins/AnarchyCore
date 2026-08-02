@@ -1,0 +1,43 @@
+/*
+ * AnarchyCore
+ * Copyright (c) 2026 AnarchyTeam
+ * 
+ * Do not send issue requests or pull requests.
+ * Zero warranty. Zero support.
+ */
+
+package me.anarchy.core.command.commands
+
+import me.anarchy.core.command.BaseCommand
+import me.anarchy.core.util.GlobalUtils.sendMessage
+import net.kyori.adventure.text.Component
+import org.bukkit.Bukkit
+import org.bukkit.command.CommandSender
+
+class OpenInv : BaseCommand(
+    "open",
+    "/open <inv | ender> <player>",
+    "anarchycore.command.openinv",
+    "Open peoples inventories",
+    arrayOf("inv::Open the inventory of the specified player", "ender::Open the ender chest of the specified player")
+) {
+
+    override fun execute(sender: CommandSender, args: Array<String>) {
+        val player = getSenderAsPlayer(sender) ?: return sendErrorMessage(sender, PLAYER_ONLY)
+        if (args.size < 2) return sendErrorMessage(sender, usage)
+
+        val target = Bukkit.getPlayer(args[1])
+            ?.takeIf { me.anarchy.core.Main.instance.canSeePlayer(player, it) }
+            ?: return sendMessage(sender, "&cPlayer&r&a %s&r&c not online&r", args[1])
+
+        when (args[0]) {
+            "ender" -> player.openInventory(target.enderChest)
+            "inv", "inventory" -> {
+                val inventory = Bukkit.createInventory(null, 36, Component.text("${target.name}'s Inventory"))
+                inventory.contents = target.inventory.contents.copyOfRange(0, 36)
+                player.openInventory(inventory)
+            }
+            else -> sendErrorMessage(sender, "Unknown argument ${args[0]}")
+        }
+    }
+}

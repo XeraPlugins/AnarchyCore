@@ -1,0 +1,97 @@
+/*
+ * AnarchyCore
+ * Copyright (c) 2026 AnarchyTeam
+ * 
+ * Do not send issue requests or pull requests.
+ * Zero warranty. Zero support.
+ */
+
+package me.anarchy.core.command.commands
+
+import me.anarchy.core.Localization
+import me.anarchy.core.Main
+import me.anarchy.core.command.BaseCommand
+import me.anarchy.core.util.FoliaCompat
+import me.anarchy.core.util.GlobalUtils
+import org.bukkit.Bukkit
+import org.bukkit.command.CommandSender
+import org.bukkit.entity.Player
+import java.util.UUID
+import java.util.concurrent.CompletableFuture
+
+import me.anarchy.core.util.GlobalUtils.sendPrefixedLocalizedMessage
+import me.anarchy.core.util.GlobalUtils.translateChars
+
+class TpsinfoCommand(private val plugin: Main) : BaseCommand("tpsinfo", "/tpsinfo", "anarchycore.tpsinfo", "Show TPS information") {
+
+    override fun execute(sender: CommandSender, args: Array<String>) {
+        val player = sender as? Player ?: run {
+            sender.sendMessage("This command can only be used by players.")
+            return
+        }
+
+        if (!sender.hasPermission("anarchycore.tpsinfo") && !sender.isOp) {
+            sendPrefixedLocalizedMessage(player, "tps_failed")
+            return
+        }
+
+        FoliaCompat.schedule(player, plugin) {
+            val tps = GlobalUtils.getCurrentRegionTps()
+            val mspt = GlobalUtils.getCurrentRegionMspt()
+            val visiblePlayers = plugin.visibleOnlinePlayers(player)
+            val onlinePlayerCount = visiblePlayers.size
+
+            val loc = Localization.getLocalization("en")
+            val tpsMsg = loc.getStringList("TpsMessage").joinToString("\n")
+            val strTps = formatTps(tps)
+            val strMspt = String.format("%s%.2f", GlobalUtils.getMSPTColor(mspt), mspt)
+
+            getLowestRegionTPS(visiblePlayers).thenAccept { lowestTPS ->
+                FoliaCompat.schedule(player, plugin) l@{
+                    if (!player.isOnline) return@l
+                    val strLowest = formatTps(lowestTPS)
+                    player.sendMessage(translateChars(String.format(tpsMsg, strTps, strMspt, strLowest, onlinePlayerCount)))
+                }
+            }
+        }
+    }
+
+    private fun formatTps(tps: Double): String {
+        return if (tps >= 20.0) {
+            String.format("%s20.00", GlobalUtils.getTPSColor(tps))
+        } else {
+            String.format("%s%.2f", GlobalUtils.getTPSColor(tps), tps)
+        }
+    }
+
+    private fun getLowestRegionTPS(players: Collection<Player>): CompletableFuture<Double> {
+        val futures = players.map(::scheduleRegionTpsLookup)
+        return CompletableFuture.allOf(*futures.toTypedArray())
+                .thenApply { lowestTpsFrom(futures) }
+    }
+
+    private fun scheduleRegionTpsLookup(player: Player): CompletableFuture<Double> {
+        val uuid = player.uniqueId
+        val future = CompletableFuture<Double>()
+        FoliaCompat.schedule(player, plugin) {
+            val p = Bukkit.getPlayer(uuid)
+            if (p != null && p.isOnline) {
+                GlobalUtils.getRegionTps(p.location).thenAccept { future.complete(it) }
+            } else {
+                future.complete(-1.0)
+            }
+        }
+        return future
+    }
+
+    private fun lowestTpsFrom(futures: List<CompletableFuture<Double>>): Double {
+        var lowestTPS = Double.MAX_VALUE
+        for (future in futures) {
+            val regionTPS = future.getNow(-1.0)
+            if (regionTPS > 0 && regionTPS < lowestTPS) {
+                lowestTPS = regionTPS
+            }
+        }
+        return if (lowestTPS == Double.MAX_VALUE) 20.0 else lowestTPS
+    }
+}

@@ -1,0 +1,232 @@
+name: AnarchyCore
+main: me.anarchy.core.Main
+version: 1.0.1
+author: AnarchyTeam
+description: AnarchyCore Kotlin Edition
+api-version: 1.21
+folia-supported: true
+softdepend:
+  - VotifierPlus
+commands:
+  msg:
+    aliases: [message, whisper, tell, w]
+  reply:
+    aliases: [r]
+  ignore:
+  togglechat:
+  unignore:
+  ignorelist:
+  tpa:
+    aliases: []
+  tpahere:
+  tpayes:
+    aliases: []
+  tpano:
+    aliases: []
+  tpacancel:
+  tpaignore:
+  tpatoggle:
+  home:
+    aliases: []
+  sethome:
+    aliases: []
+  delhome:
+  back:
+  hotspot:
+  lef:
+  discord:
+  help:
+  open:
+  say:
+  spawn:
+  speed:
+  uptime:
+  world:
+  vote:
+  tpsinfo:
+  repair:
+  rename:
+  sign:
+  togglejoinmessages:
+    aliases: []
+  toggleprefix:
+  deathmessage:
+  announcements:
+  achievements:
+  shadowmute:
+    aliases: [mute, sm]
+  vanish:
+    aliases: []
+  clearentities:
+    aliases: [ce]
+  gmc:
+  gmsp:
+  gms:
+  table:
+    permission: anarchycore.command.table
+  jihad:
+  joindate:
+  kill:
+  lastseen:
+  cosmetics:
+    aliases: []
+  toggleleaderboard:
+    aliases: []
+  dps:
+    aliases: []
+    description: Disable phantom spawning for yourself
+    permission: anarchycore.command.dps
+  reloadconfig:
+    aliases: [reloadcfg, rc]
+    description: Hot reload config.yml without restarting the server
+    permission: anarchycore.command.reloadconfig
+permissions:
+  anarchycore.command.table:
+    description: Permission to use /table
+    default: false
+  anarchycore.viewdistance.default:
+    description: Permission for the default view distance
+    default: true
+  anarchycore.viewdistance.4:
+    description: Permission to set a view distance of 4 chunks
+    default: false
+  anarchycore.viewdistance.6:
+    description: Permission to set a view distance of 6 chunks
+    default: false
+  anarchycore.viewdistance.8:
+    description: Permission to set a view distance of 8 chunks
+    default: false
+  anarchycore.viewdistance.16:
+    description: Permission to set a view distance of 16 chunks
+    default: false
+  anarchycore.viewdistance.32:
+    description: Permission to set a view distance of 32 chunks
+    default: false
+  anarchycore.simulationdistance.default:
+    description: Permission for the default simulation distance
+    default: true
+  anarchycore.simulationdistance.4:
+    description: Permission to set a simulation distance of 4 chunks
+    default: false
+  anarchycore.simulationdistance.6:
+    description: Permission to set a simulation distance of 6 chunks
+    default: false
+  anarchycore.simulationdistance.8:
+    description: Permission to set a simulation distance of 8 chunks
+    default: false
+  anarchycore.simulationdistance.16:
+    description: Permission to set a simulation distance of 16 chunks
+    default: false
+  anarchycore.simulationdistance.32:
+    description: Permission to set a simulation distance of 32 chunks
+    default: false
+  anarchycore.tpsinfo:
+    description: Permission to show TPS information
+    default: false
+  anarchycore.prefix.bot:
+    description: Nametag Prefix for VERIFIED BOTS
+    default: false
+  anarchycore.prefix.donator1:
+    description: Nametag Prefix for DONATOR 1
+    default: false
+  anarchycore.prefix.donator2:
+    description: Nametag Prefix for DONATOR 2
+    default: false
+  anarchycore.prefix.donator3:
+    description: Nametag Prefix for DONATOR 3
+    default: false
+  anarchycore.prefix.donator4:
+    description: Nametag Prefix for DONATOR 4
+    default: false
+  anarchycore.prefix.donator5:
+    description: Nametag Prefix for DONATOR 5
+    default: false
+  anarchycore.prefix.donator6:
+    description: Nametag Prefix for DONATOR 6
+    default: false
+    children:
+      anarchycore.command.table: true
+  anarchycore.prefix.dev:
+    description: Nametag Prefix for DEV
+    default: false
+  anarchycore.prefix.owner:
+    description: Nametag Prefix for Owner
+    default: false
+  anarchycore.prefix.youtuber:
+    description: Nametag Prefix for Youtubers
+    default: false
+  anarchycore.prefix.thetroll2001:
+    description: Nametag Prefix for Troll
+    default: false
+  anarchycore.prefix.qtdonkey:
+    description: Nametag Prefix for Television
+    default: false
+  anarchycore.prefix.lucky2007:
+    description: Nametag Prefix for Addict
+    default: false
+  anarchycore.command.toggleprefix:
+    description: Permission to toggle prefix visibility
+    default: true
+  anarchycore.vanish.see:
+    description: Permission to see vanished players
+    default: op
+  anarchycore.command.jihad:
+    description: Permission to use the jihad command
+    default: true
+  anarchycore.command.deathmessage:
+    description: Permission to toggle death message visibility
+    default: true
+  anarchycore.command.announcements:
+    description: Permission to toggle server announcements visibility
+    default: true
+  anarchycore.command.badges:
+    description: Permission to toggle advancement announcements visibility
+    default: true
+  anarchycore.command.joindate:
+    description: Permission to check your own join date
+    default: true
+  anarchycore.command.joindate.others:
+    description: Permission to check other players' join dates
+    default: false
+  anarchycore.command.joindate.reload:
+    description: Permission to reload join date configuration
+    default: false
+  anarchycore.command.kill.others:
+    description: Permission to kill other players
+    default: false
+  anarchycore.command.lastseen:
+    description: Permission to check when a player was last seen
+    default: true
+  anarchycore.command.lastseen.location:
+    description: Permission to see player's last location
+    default: false
+  anarchycore.command.kill:
+    description: Permission to kill yourself
+    default: true
+  anarchycore.command.suicide:
+    description: Permission to commit suicide
+    default: true
+  anarchycore.command.dps:
+    description: Permission to use the dps command
+    default: true
+  anarchycore.command.reloadconfig:
+    description: Permission to hot reload config.yml
+    default: op
+  anarchycore.command.title:
+    description: Permission to switch between earned titles
+    default: true
+  anarchycore.command.toggleleaderboard:
+    description: Permission to toggle between custom and vanilla tablist
+    default: true
+  anarchycore.command.nc:
+    description: Permission to use the nickname color command (voters/donators)
+    default: false
+  anarchycore.prefix.custom:
+    description: Permission for custom rank with customizable gradient
+    default: false
+  anarchycore.command.cosmetics:
+    description: Permission to access the main cosmetics menu
+    default: true
+  anarchycore.command.nick:
+    description: Permission to set a nickname
+    default: false

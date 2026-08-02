@@ -1,0 +1,321 @@
+#AnarchyCoreKT Version 1.0.1
+AntiIllegal:
+  Enabled: true
+  EnableIllegalBlocksCleaner: true
+  IllegalBlocks:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - END_PORTAL
+    - END_PORTAL_FRAME
+    - LIGHT
+    - REINFORCED_DEEPSLATE
+  IllegalBlocksCleaner:
+    Batch: 128
+    DelayTicks: 5
+    Version: 1
+  MaxItemNameLength: 51
+  IllegalItems:
+    - 'BEDROCK'
+    - 'BARRIER'
+    - 'END_PORTAL_FRAME'
+    - 'SPAWNER'
+    - 'STRUCTURE_BLOCK'
+    - 'STRUCTURE_VOID'
+    - '*SPAWN_EGG*'
+    - '*COMMAND_BLOCK*'
+    - 'KNOWLEDGE_BOOK'
+    - 'DIRT_PATH'
+    - 'FARMLAND'
+    - 'REINFORCED_DEEPSLATE'
+    - 'DEBUG_STICK'
+    - 'LIGHT'
+AnnouncementInterval: 90
+AntiLagChest:
+  enabled: true
+  openCooldown: 1000L
+  maxItemSizeAllowed: 50000
+NbtBanItemChecker:
+  maxItemSizeAllowed: 50000
+ChatControl:
+  PreventLinks: true
+  Cooldown: 2
+  Blocked:
+    - 'Anar Anarchy'
+    - '5b5t'
+    - 'Deja de buscar un servidor y gastar dinero comprando kits y mejor unete al mejor servidor con Kits y Sorteos 100% Grati'
+    - 'snowanarchy'
+    - 'demonmc'
+    - 'snowan'
+    - 'Anar'
+    - 'AnarAnarchy'
+    - '.org'
+    - 'EndPortal'
+    - 'endportal'
+    - 'NetherPortal'
+    - 'netherportal'
+    - '89.35.49.34:19175'
+    - 'SurvivalCraft'
+    - 'Joooin'
+    - '.at'
+    - 'Join 89,35,49,34:19175 Semi-Anarchy Bedrock'
+    - 'Semi-Anarchy'
+    - 'Join'
+    - 'Entra'
+    - '89,35'
+    - 'JOIN'
+    - 'fuck Anarchy'
+    - 'mc.latinomc.tk'
+    - 'AnarchyLatam.ploudos.me'
+    - 'anarchyvn.net'
+    - '9aJSETCQTr'
+    - 'Nar6nCnS8T'
+    - 'gg/9aJSETCQTr'
+    - 'gg/Nar6nCnS8T'
+    - 'lunecraft'
+    - '3b3t.shock.gg'
+    - 'snowаnarchy,оrg'
+    - 'ＳｎｏｗＡｎａｒｃｈｙ,ｏｒｇ ｈａ ａｂｉｅｒｔｏ ｓｕｓ ｐｕｅｒｔａｓ ａ ｊｕｇａｄｏｒｅｓ ｅｓｐａñｏｌｅｓ ｙ ｉｎｇｌｅｓｅｓ， ｅｎｔｒａ ｙ ｄｉｓｆｒｕｔａ'
+    - 'ＳｎｏｗＡｎａｒｃｈｙ,ｏｒg'
+    - 'chad-sigma-topg'
+    - '3b3t,shock,gg'
+    - '3b3t'
+    - '3B3T'
+    - 'DeathAnarchy.nether-zone.com'
+    - '9b9t'
+    - 'discord'
+    - '!kit'
+    - '!kit pvp'
+    - '!dupe'
+    - '&kit'
+    - '@kit'
+    - '^kit'
+    - '$kit'
+    - '#kit'
+    - '*kit'
+    - '!shulker'
+    - '&shulker'
+    - '^shulker'
+    - '%shulker'
+    - '1shulker'
+    - '1kit'
+    - '$shulker'
+    - '*shulker'
+    - '#shulker'
+    - '-shulker-'
+    - '-kit-'
+    - 'culobuilder'
+    - 'venezolano'
+    - 'mexican owner'
+    - 'mexican'
+    - 'culo'
+    - 'fuck jews'
+    - 'join 6b6t.org'
+    - 'dead server'
+    - 'Bring back kit bots'
+    - 'Bring KitBots Back!'
+    - 'YouAreez'
+  CommandWhitelist:
+    - '/ignore'
+    - '/unignore'
+    - '/ignorelist'
+    - '/togglechat'
+    - '/toggledeathmsg'
+    - '/msg'
+    - '/message'
+    - '/whisper'
+    - '/tell'
+    - '/w'
+    - '/reply'
+    - '/r'
+    - '/home'
+    - '/sethome'
+    - '/delhome'
+    - '/back'
+    - '/help'
+    - '/nick'
+    - '/kill'
+    - '/jihad'
+    - '/dupe'
+    - '/stats'
+    - '/worldstats'
+    - '/discord'
+    - '/joindate'
+    - '/jd'
+    - '/seen'
+    - '/lastseen'
+    - '/echest'
+    - '/voicechat'
+    - '/vote'
+    - '/tpsinfo'
+    - '/tpa'
+    - '/tpahere'
+    - '/tpayes'
+    - '/tpano'
+    - '/tpacancel'
+    - '/tpatoggle'
+    - '/tpaignore'
+    - '/rename'
+    - '/sign'
+    - '/hotspot'
+    - '/suicide'
+    - '/table'
+    - '/shadowmute'
+    - '/vanish'
+    - '/clearentities'
+    - '/togglejoinmessages'
+    - '/toggleprefix'
+    - '/announcements'
+    - '/achievements'
+    - '/badges'
+    - '/deathmessage'
+    - '/dps'
+    - '/toggleleaderboard'
+    - '/togglelb'
+    - '/tlb'
+    - '/cosmetics'
+    - '/ic'
+    - '/itemcolor'
+    - '/setcolor'
+    - '/nc'
+    - '/nickcolor'
+    - '/namecolor'
+    - '/setnick'
+    - '/nickname'
+    - '/disablephantomspawn'
+    - '/phantoms'
+    - '/title'
+    - '/customgradient'
+    - '/cg'
+    - '/setgradient'
+    - '/tglink'
+    - '/jellyfin'
+TPA:
+  RequestTimeoutInMinutes: 5
+TPS:
+  Permissions:
+    - 'anarchycore.tpsinfo'
+TPAHOMERADIUS:
+  default: 20000
+Home:
+  MaxHomes: 5
+#Voting requires NuVotifier
+#https://github.com/NuVotifier/NuVotifier
+Vote:
+  Rewards:
+    - 'lp user %s group add voter'
+  OfflineVoteExpirationDays: 7
+  VoterRoleExpirationDays: 30
+  LegacyPlayerDefaultDaysRemaining: 20
+  EnableLegacyPlayerMigration: true
+  ExpirationCommand: 'lp user %s group remove voter'
+Patch:
+  DefaultElytraMaxSpeedBlocksPerSecond: 50
+  TileEntitiesElytraMaxSpeedBlocksPerSecond: 64
+  ChestLimitPerChunk: 280
+  BoundaryProtection:
+    Enabled: true
+    NetherRoofProtection:
+      Enabled: true
+      DamagePlayers: false
+      BlockPlayers: true
+      EnsureSafeTeleport: true
+      NetherYLevel: 128
+  EntityPerChunk:
+    CheckInterval: 1 # minutes
+    DefaultMax: 32 # -1 for max
+    DroppedItemMinAgeTicks: 6000
+    EntitiesPerChunk:
+      - 'wither::20'
+      - 'boat::10'
+      - 'falling_block::200'
+      - 'dropped_item::100'
+      - 'item_frame::256'
+      - 'glow_item_frame::256'
+    PhantomFixes:
+      Enabled: true
+      BlockAll: false
+      OnlyInEnd: true
+      SpawnAboveBlocks:
+        - END_STONE
+        - CHORUS_FLOWER
+        - CHORUS_PLANT
+      DisableScreechUntilAttacked: true
+      OnlyHostileIfAttacked: true
+Redstone:
+    StrictTPS: 14
+    StrictMaxVLS: 70 #How many redstone operations per second can happen in strict mode
+    RegularMaxVLS: 20000 #How many redstone operations per second can happen in regular mode
+Commands:
+  Discord: '&3Join us on discord!'
+  Matrix: '&3Join us on matrix!'
+OpUsersWhiteList:
+  - 'Leee'
+  - 'YoThisIsAnAltLOL'
+  - 'cubebuilder_'
+  - 'SrGokuto'
+  - 'MindComplexity'
+prefix: '&8[&9Anarchy&8]'
+viewdistance:
+  default: 4
+simulationdistance:
+  default: 2
+FrameDupe:
+  enabled: false
+  votersOnly: false
+  dupeCooldown: 200L
+  limitItemsPerChunk: 18
+  probabilityPercentage: 5
+ZombieDupe:
+  enabled: false
+  votersOnly: false
+  dupeCooldown: 200L
+  limitItemsPerChunk: 18
+  probabilityPercentage: 100
+  rottenFleshDropPercentage: 50
+DonkeyDupe:
+  enabled: true
+  votersOnly: true
+DupeCommand:
+  enabled: false
+  votersOnly: false
+AnonymousKickMessages:
+  Enabled: true
+  Message: "You have been disconnected from the server"
+#Feature Toggles - Enable/disable non-vanilla features
+FeatureToggles:
+  TPA:
+    Enabled: true
+  Home:
+    Enabled: true
+  Back:
+    Enabled: true
+  Hotspot:
+    Enabled: true
+  Cosmetics:
+    Enabled: true
+  Chat:
+    Enabled: true
+  DeathMessages:
+    Enabled: true
+  Tablist:
+    Enabled: true
+  Achievements:
+    Enabled: true
+  Vote:
+    Enabled: true
+  Dupe:
+    Enabled: true
+  DupeCommand:
+    Enabled: false
+RestrictedMapIDs:
+  - 1366
+  - 1261
+  - 1537
+  - 1288
+  - 47689

@@ -1,0 +1,39 @@
+/*
+ * AnarchyCore
+ * Copyright (c) 2026 AnarchyTeam
+ * 
+ * Do not send issue requests or pull requests.
+ * Zero warranty. Zero support.
+ */
+
+package me.anarchy.core
+
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+
+open class ViolationManager @JvmOverloads constructor(
+    private val addAmount: Int,
+    private val removeAmount: Int = addAmount,
+    protected val plugin: Main? = null
+) {
+    private val map = ConcurrentHashMap<UUID, Int>()
+
+    fun decrementAll() {
+        map.keys.forEach { uuid ->
+            map.computeIfPresent(uuid) { _, `val` ->
+                val newVal = `val` - removeAmount
+                if (newVal <= 0) null else newVal
+            }
+        }
+    }
+
+    fun increment(uuid: UUID) {
+        map.compute(uuid) { _, `val` -> `val`?.let { it + addAmount } ?: addAmount }
+    }
+
+    fun getVLS(uuid: UUID): Int = map.getOrDefault(uuid, 0)
+
+    fun remove(uuid: UUID) {
+        map -= uuid
+    }
+}
